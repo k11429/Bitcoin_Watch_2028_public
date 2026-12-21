@@ -1,0 +1,107 @@
+spring:
+  application:
+    name: bitcoin-watch-api
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+app:
+  crypto-sentiment:
+    enabled: ${CRYPTO_SENTIMENT_ENABLED:true}
+  assistant:
+    enabled: ${AI_ASSISTANT_ENABLED:false}
+    api-key: ${OPENAI_API_KEY:}
+    model: ${OPENAI_MODEL:}
+  history-recovery:
+    enabled: ${HISTORY_RECOVERY_ENABLED:true}
+  market-websocket:
+    allowed-origins: ${MARKET_WEBSOCKET_ALLOWED_ORIGINS:}
+  environment:
+    enabled: ${ENVIRONMENT_ENABLED:true}
+    fred-enabled: ${ENVIRONMENT_FRED_ENABLED:true}
+    coingecko-enabled: ${ENVIRONMENT_COINGECKO_ENABLED:true}
+    coinmetrics-enabled: ${ENVIRONMENT_COINMETRICS_ENABLED:true}
+    coingecko-demo-key: ${COINGECKO_DEMO_API_KEY:}
+  derivatives:
+    enabled: ${DERIVATIVES_ENABLED:true}
+    binance-enabled: ${DERIVATIVES_BINANCE_ENABLED:true}
+    bybit-enabled: ${DERIVATIVES_BYBIT_ENABLED:true}
+    poll-interval: 60s
+    stale-after: 3m
+    request-timeout: 8s
+    binance-base-uri: https://fapi.binance.com
+    bybit-base-uri: https://api.bybit.com
+  security:
+    bcrypt-strength: ${BCRYPT_STRENGTH:12}
+    max-failed-attempts: ${MAX_FAILED_LOGIN_ATTEMPTS:5}
+    lock-duration: ${LOGIN_LOCK_DURATION:15m}
+    bootstrap-admin:
+      username: ${BOOTSTRAP_ADMIN_USERNAME:}
+      password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+      display-name: ${BOOTSTRAP_ADMIN_DISPLAY_NAME:Administrator}
+  market-data:
+    enabled: ${MARKET_DATA_ENABLED:true}
+    stale-after: ${MARKET_DATA_STALE_AFTER:15s}
+    heartbeat-interval: ${MARKET_DATA_HEARTBEAT_INTERVAL:30s}
+    connect-timeout: ${MARKET_DATA_CONNECT_TIMEOUT:10s}
+    initial-retry-delay: ${MARKET_DATA_INITIAL_RETRY_DELAY:1s}
+    max-retry-delay: ${MARKET_DATA_MAX_RETRY_DELAY:1m}
+    binance:
+      symbol: BTCUSDT
+      rest-uri: https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT
+      websocket-uri: wss://data-stream.binance.vision/ws/btcusdt@ticker
+    upbit:
+      symbol: KRW-BTC
+      rest-uri: https://api.upbit.com/v1/ticker?markets=KRW-BTC
+      websocket-uri: wss://api.upbit.com/websocket/v1
+  candle-data:
+    history-recovery-enabled: ${CANDLE_HISTORY_RECOVERY_ENABLED:true}
+    enabled: ${CANDLE_DATA_ENABLED:true}
+    backfill-limit: ${CANDLE_BACKFILL_LIMIT:250}
+    reconciliation-interval: ${CANDLE_RECONCILIATION_INTERVAL:15m}
+    upbit-close-verification-enabled: ${UPBIT_CANDLE_CLOSE_VERIFICATION_ENABLED:true}
+    timeframes:
+      - MINUTE_1
+      - MINUTE_5
+      - MINUTE_15
+      - HOUR_1
+      - HOUR_4
+      - DAY_1
+      - WEEK_1
+      - MONTH_1
+    binance-rest-uri: https://data-api.binance.vision/api/v3/klines
+    upbit-rest-uri: https://api.upbit.com/v1/candles
+
+server:
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: lax
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: BTC Watch 2028 API
+    stage: realtime-dashboard
