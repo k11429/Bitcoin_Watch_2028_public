@@ -1,0 +1,31 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Backend
+backend/target/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Runtime
+*.log
+logs/
+data/
+tmp/
+
+# Private attachments and paused repository metadata
+.codex-remote-attachments/
+.git-paused/
+
+# OS
+.DS_Store
+Thumbs.db
