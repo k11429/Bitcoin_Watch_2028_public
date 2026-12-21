@@ -5,62 +5,77 @@ status: active
 owner: project
 tags: [bitcoin, documentation]
 related: [regime, indicator-dynamics]
-updated: 2026-09-09
+updated: 2026-12-21
 ---
 
 # BTC Watch 2028 by KIMHJ
 
-공개 시장 데이터를 기반으로 BTC 시장을 관제하는 프로젝트입니다. Vue 3·TypeScript / Spring Boot 4·Java 21 / PostgreSQL을 사용합니다.
+**English** · [한국어](README_KO.md) · [Documentation](docs/README.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-[화면 연동 AI 해설12A](docs/30-features/ai-explanation-chat.md)는 기술지표·추세·Regime·Signal의 실제 화면 근거를 고정해 질문하는 읽기 전용 기능이다. OpenAI 키는 서버 비공개 설정에만 두며 질문별 동의가 필요하다. AI가 점수를 다시 계산하거나 주문하지 않고, 영속 대화·개인 포트폴리오 Tool·백테스트는 후속 범위다.
+BTC Watch 2028 uses public market data to monitor Bitcoin. You can inspect the evidence behind a change in market conditions, compare BTC with assets on your watchlist, and revisit what the system reported at a particular time.
 
-1~8단계 기본 범위, 종합 Regime, 관측 이력 저장 및 환경·파생 변화 설명 첫 버전을 구현했습니다. 정식 진행 순서는 **이력 누적·변화 분석 보완·검증 → Regime 보강 → Signal**입니다. 사용자 요청으로 [관심 알트 검색·비교와 BTC·알트 Signal 연구용 화면](docs/60-ui/watchlist-and-signal.md)을 먼저 구현했습니다. Binance USDT/Upbit KRW 종목 검색·계정당 10개 등록·4시간 마감 캔들 기반 분석을 지원합니다. 기존 Regime을 바꾸거나 시범 점수를 검증된 매매 권고로 승격하지 않으며 자동 주문은 제공하지 않습니다. 실제 개발 서버 적용·남은 검증은 현재 현황을 따릅니다.
+The dashboard uses **Vue 3 and TypeScript**. The API runs on **Spring Boot 4 and Java 21**, with **PostgreSQL** for persistent storage. Most of the detailed guides are in Korean.
 
-서버 중단 후 빠진 지표 자료는 [자동 보충](docs/30-features/market-analysis/history-recovery.md)으로 이어받습니다. 원천의 과거 조회 범위 밖 자료와 시장 구조의 과거 Snapshot은 복구하지 않습니다.
+## What you can explore
 
-환경·파생 지표에 [강도·지속성·전환 시범 설명](docs/30-features/market-analysis/indicator-path-v01.md)을 추가했습니다. 시범 기준을 통과했다는 뜻이며 시장 추세 확정이나 매매 유효성 검증 완료를 뜻하지 않습니다.
+- **Market conditions.** The composite *Regime* assessment summarizes the market environment. Open a [trend explanation (IR-04)](docs/30-features/market-analysis/trend-explanation-v21.md) to see which direction the evidence favors, how large the move was, and whether enough data was available. The 10-bar rate of change and slope relative to average true range (ATR) provide context. They add no risk points and do not estimate the probability of success.
+- **Watchlists and research signals.** [Search and compare markets](docs/60-ui/watchlist-and-signal.md) quoted in USDT on Binance or KRW on Upbit. Each account can track up to 10 symbols. The *Signal* research view analyzes BTC and altcoins using completed four-hour candles. Its experimental scores leave the composite Regime unchanged. They have not been validated as trading recommendations. The application does not place orders.
+- **Historical assessments.** Every five minutes, the system [records the assessment as it stood (IR-06)](docs/30-features/market-analysis/analysis-publications.md), including the Regime, changes, warnings, and supporting evidence. Looking up a past assessment returns the saved result, even if today's rules differ. This history is separate from personal read receipts and notifications and does not capture every live response.
+- **Changes since your last visit.** [In-app updates (IR-07)](docs/30-features/market-analysis/market-updates.md) summarize what changed since you last checked.
+- **Questions about a chart.** [Read-only AI explanations (12A)](docs/30-features/ai-explanation-chat.md) use a fixed snapshot of the technical indicators, trend, Regime, or Signal visible when you ask. Each question requires consent. The OpenAI key stays in private server configuration. The assistant cannot recalculate scores or place orders. Persistent conversations, personal portfolio tools, and backtesting are planned for later.
 
-리뷰 후속 [Zone 사건·독립 Funding 경고·정산 주기 품질 보완](docs/30-features/market-analysis/risk-corrections-v11.md)을 구현하고 PostgreSQL V7에 적용했습니다. 확인되지 않은 Funding 구간은 환산·흐름을 보류하며 유효한 가격·OI는 유지합니다.
+## Data quality and recovery
 
-[추세 설명 보완(IR-04)](docs/30-features/market-analysis/trend-explanation-v21.md)은 기존 방향 점수를 유지하며 조건 우세·실제 변화 크기·자료 충분성을 나눠 보여줍니다. 10봉 변화율·ATR당 기울기는 설명 전용이며 새 위험 배점이나 성공확률이 아닙니다.
+| Situation | What the system does |
+| --- | --- |
+| The server missed observations during downtime | [Automatic backfill](docs/30-features/market-analysis/history-recovery.md) recovers available indicator history. Data outside the provider's retention window and past market structure snapshots cannot be reconstructed. |
+| An indicator changes direction | [Experimental rules](docs/30-features/market-analysis/indicator-path-v01.md) describe strength, persistence, and reversals in market environment and derivatives data. Meeting a threshold does not confirm a trend or establish trading performance. |
+| A price crosses a zone or funding reaches an extreme | [Zone events and funding alerts](docs/30-features/market-analysis/risk-corrections-v11.md) track boundary crossings and independent funding warnings. When the funding interval is uncertain, the system withholds rate normalization and funding trend analysis while retaining valid price and open interest (OI) observations. These changes were applied with PostgreSQL schema migration V7. |
 
-## 문서 시작점
+## Run locally
 
-[당시 판단 기록(IR-06)](docs/30-features/market-analysis/analysis-publications.md)은 5분 정기 평가의 Regime·변화·경고·근거를 보존합니다. 과거 조회는 현재 규칙으로 다시 계산하지 않으며 개인 읽음/알림이나 모든 실시간 화면 응답 저장과는 구분합니다. 개발 서버 적용·검증 결과는 현재 구현 현황을 따릅니다.
+Start with the [local development guide](docs/70-operations/local-development.md) for setup, configuration, and build steps. Use PostgreSQL for development. The in-memory H2 profile is for disposable checks.
 
-- [전체 문서 목차](docs/README.md)
-- [현재 구현 현황](docs/00-overview/current-status.md)
-- [단계별 구현 계획](docs/00-overview/implementation-plan.md)
-- [마지막 확인 이후 변화·앱 내 안내(IR-07)](docs/30-features/market-analysis/market-updates.md)
-- [나중에 할 일: 고래 이동·뉴스·SNS·밈 정보](docs/30-features/market-analysis/market-intelligence-backlog.md)
-- [지표 이력·변화 분석 설계](docs/30-features/market-analysis/indicator-dynamics.md)
-- [현재 계산 규칙](docs/30-features/market-analysis/index.md)
-- [요구사항](docs/10-requirements/index.md)
-- [결정 기록](docs/80-decisions/index.md)
+On a Windows PC with the database running and the application configured and built, run these commands from the repository root as needed.
 
-## 실행과 API
+| PowerShell command | Purpose |
+| --- | --- |
+| `.\start-app.cmd` | Start the frontend and backend on this PC. |
+| `.\app-status.cmd` | Check their status. |
+| `.\stop-app.cmd` | Stop both application processes and leave PostgreSQL running. |
 
-- [로컬 서버 시작·종료·상태 확인](docs/70-operations/app-lifecycle.md) — `start-app.cmd` / `stop-app.cmd` / `app-status.cmd`, 같은 PC의 화면·백엔드를 관리하고 PostgreSQL은 유지
-- [로컬 실행 안내](docs/70-operations/local-development.md) — 실제 개발은 PostgreSQL, H2는 일회성 확인용
-- [수집 설정·검증](docs/70-operations/data-collection.md)
-- [API 목차](docs/40-api/index.md)
-- [화면 연동 AI 해설12A](docs/30-features/ai-explanation-chat.md)
-- [DB 현황](docs/50-data/database-schema.md)
-- [브라우저 스트림 장애 기록](docs/90-troubleshooting/browser-stream-origin.md)
+[Open the dashboard](http://127.0.0.1:5173/) · [Check backend health](http://localhost:8080/actuator/health) · [Windows startup and shutdown guide](docs/70-operations/app-lifecycle.md)
 
-프런트엔드: http://127.0.0.1:5173/ · Backend Health: http://localhost:8080/actuator/health
+## Implementation and roadmap
 
-## 프로젝트 구조
+The baseline work for stages 1–8 includes the composite Regime, stored observations, and an initial explanation of changes in market conditions and derivatives. The watchlist and Signal research screens were built ahead of the main sequence. The plan is to accumulate history, refine and validate change analysis, strengthen the Regime assessment, and then develop Signal further.
+
+See [current implementation status](docs/00-overview/current-status.md) for development server deployments, test results, and remaining checks. The [implementation plan](docs/00-overview/implementation-plan.md) describes the work by stage.
+
+## Documentation
+
+| Topic | Guides |
+| --- | --- |
+| Analysis | [Calculation rules](docs/30-features/market-analysis/index.md) · [Indicator history and change analysis](docs/30-features/market-analysis/indicator-dynamics.md) |
+| Data and APIs | [Data collection and checks](docs/70-operations/data-collection.md) · [API index](docs/40-api/index.md) · [Database schema](docs/50-data/database-schema.md) |
+| Design | [Requirements](docs/10-requirements/index.md) · [Architecture decisions](docs/80-decisions/index.md) |
+| Troubleshooting | [Browser streaming and origin mismatches](docs/90-troubleshooting/browser-stream-origin.md) |
+| Future work | [Whale movements, news, social media, and meme trends](docs/30-features/market-analysis/market-intelligence-backlog.md) |
+| Earlier documentation | [Archive](docs/95-archive/index.md) · The `doc/` directory preserves pointers for older links. |
+
+## Repository layout
 
 ```text
-backend/      API·수집·분석·DB 마이그레이션
-frontend/     화면·차트·설명 팝업
-docs/         주제별 지식베이스·계획·ADR
-doc/          이전 문서 경로 안내
-scripts/      로컬 서버 실행·상태 확인 및 문서 검증 도구
-compose.yaml  PostgreSQL 로컬 실행 정의
+backend/      API, data collection, analysis, and database migrations
+frontend/     Dashboard, charts, and explanation dialogs
+docs/         Guides, implementation plans, and architecture decisions
+doc/          Pointers from older documentation paths
+scripts/      Local server management and documentation checks
+compose.yaml  Local PostgreSQL service
 ```
 
-문서 검사: `node scripts/check-docs.mjs`
+Run `node scripts/check-docs.mjs` from the repository root to check documentation metadata and local links.
 
-[정리 전 문서](docs/95-archive/index.md)는 보존했습니다. 기존 `doc/` 링크도 안내 파일로 유지합니다. Git 작업은 사용자 요청대로 보류합니다.
+## Third-party software
+
+See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency versions, license texts, and attribution for the Noto Sans KR webfont and Maven Wrapper. Each notice applies to the component it names.
