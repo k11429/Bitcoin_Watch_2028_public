@@ -10,7 +10,7 @@ updated: 2026-12-21
 
 # BTC Watch 2028 by KIMHJ
 
-**English** · [한국어](README_KO.md) · [Documentation](docs/README.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+**English** · [한국어](README_KO.md) · [Documentation](docs/README.md) · [Apache 2.0](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 BTC Watch 2028 uses public market data to monitor Bitcoin. You can inspect the evidence behind a change in market conditions, compare BTC with assets on your watchlist, and revisit what the system reported at a particular time.
 
@@ -75,6 +75,14 @@ compose.yaml  Local PostgreSQL service
 ```
 
 Run `node scripts/check-docs.mjs` from the repository root to check documentation metadata and local links.
+
+## License
+
+Copyright © 2026 k11429 and the BTC Watch 2028 contributors.
+
+The [Apache License 2.0](LICENSE) covers the original source code of BTC Watch 2028. You may use, modify, and distribute it, including commercially, subject to the license terms. When redistributing, include the license, retain applicable notices, and clearly mark modified files.
+
+Market data, hosted APIs, and third-party software remain subject to their providers' terms and licenses. The project license grants no rights to redistribute third-party data.
 
 ## Third-party software
 

@@ -1,10 +1,10 @@
 # BTC Watch 2028 · Third-party notices
 
-[English README](README.md) · [한국어 README](README_KO.md)
+[English README](README.md) · [한국어 README](README_KO.md) · [Project license (Apache 2.0)](LICENSE)
 
 이 문서는 BTC Watch 2028이 사용하는 외부 소프트웨어와 글꼴의 고지입니다. 아래 라이선스는 해당 구성요소에 적용됩니다. 배포할 때는 실제 빌드에 포함된 전이 의존성과 고지 파일도 확인하세요.
 
-The licenses below apply to the named components. They do not grant a license to the original BTC Watch 2028 code. The inventory covers the source tree, declared dependencies, and selected upstream notices. A packaged release can contain additional dependencies.
+The licenses below apply to the named components. The project's own code is licensed separately under the [Apache License 2.0](LICENSE). The inventory covers the source tree, declared dependencies, and selected upstream notices. A packaged release can contain additional dependencies.
 
 ## Dashboard and fonts
 
